@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salary & Expense Tracker</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="thresholdAlert" class="alert-banner hidden">
+        <i class="fas fa-exclamation-triangle"></i> Critical Warning: Remaining Balance has dropped below 10% of Total Salary!
+    </div>
+
+    <div class="app-container">
+        <header class="glass-panel">
+            <div class="header-content">
+                <h1><i class="fas fa-wallet"></i> Cash-Flow</h1>
+                <form id="salaryForm" class="salary-form">
+                    <div class="input-group">
+                        <label for="salaryInput">Total Salary</label>
+                        <input type="number" id="salaryInput" placeholder="Enter your salary..." min="0" step="0.01">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Set Salary</button>
+                </form>
+            </div>
+        </header>
+
+        <main class="dashboard-grid">
+            
+            <div class="left-column">
+                <section class="glass-panel">
+                    <h2>Log Expense</h2>
+                    <form id="expenseForm" class="expense-form">
+                        <div class="input-group">
+                            <label for="expenseNameInput">Expense Name</label>
+                            <input type="text" id="expenseNameInput" placeholder="e.g., Rent, Groceries">
+                        </div>
+                        <div class="input-group">
+                            <label for="expenseAmountInput">Amount</label>
+                            <input type="number" id="expenseAmountInput" placeholder="0.00" min="0" step="0.01">
+                        </div>
+                        <button type="submit" class="btn btn-secondary"><i class="fas fa-plus"></i> Add Expense</button>
+                        <div id="formError" class="error-message hidden">Please provide valid inputs (positive amount).</div>
+                    </form>
+                </section>
+
+                <section class="glass-panel expense-list-section">
+                    <h2>Expense History</h2>
+                    <div class="list-header">
+                        <span>Expense</span>
+                        <span>Amount</span>
+                        <span>Action</span>
+                    </div>
+                    <ul id="expenseList" class="expense-list">
+                        
+                    </ul>
+                </section>
+            </div>
+
+            
+            <div class="right-column">
+                <section class="glass-panel summary-cards">
+                    <div class="card">
+                        <h3>Total Salary</h3>
+                        <p id="totalSalaryDisplay" class="amount-display">$0.00</p>
+                    </div>
+                    <div class="card">
+                        <h3>Total Expenses</h3>
+                        <p id="totalExpenseDisplay" class="amount-display">$0.00</p>
+                    </div>
+                    <div class="card highlight-card">
+                        <h3>Remaining Balance</h3>
+                        <p id="remainingBalanceDisplay" class="amount-display">$0.00</p>
+                    </div>
+                </section>
+
+                <section class="glass-panel chart-section">
+                    <h2>Spending Overview</h2>
+                    <div class="chart-container">
+                        <canvas id="expenseChart"></canvas>
+                    </div>
+                </section>
+
+                <section class="glass-panel controls-section">
+                    <h2>Quick Actions</h2>
+                    <div class="action-buttons">
+                        <button id="downloadPdfBtn" class="btn btn-outline"><i class="fas fa-file-pdf"></i> Download Report</button>
+                        <button id="currencyToggleBtn" class="btn btn-outline"><i class="fas fa-exchange-alt"></i> Toggle USD/INR</button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- jsPDF CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
